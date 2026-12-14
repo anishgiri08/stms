@@ -1,0 +1,235 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    transition: 0.5s;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: rgb(221, 225, 226);
+}
+.main{
+    width: 900px;
+    /* height: 700px; */
+    background: white;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+
+    .head{
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 35px;
+            i{
+                color: #254d34;
+            }
+        }
+    }
+
+    .addstock{
+        background-color: rgb(238, 234, 234);
+        border: 2px solid grey;
+        margin-bottom: 20px;
+        padding: 15px;
+        border-radius: 10px;
+
+        h3{
+            margin-bottom: 10px;
+        }
+        
+        .addtable{
+            display: flex;
+            justify-content: space-between;
+
+            input{
+                padding: 10px;
+                width: 100%;
+                border: 2px solid grey;
+                border-radius: 10px;
+                outline: none;
+                margin-bottom: 10px;
+                background-color: rgb(221, 225, 226);
+            }
+            .left, .right{
+                width: 48%;
+            }
+        }
+
+        .buttons{
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            input{
+                padding: 10px;
+                border-radius: 10px;
+                width: 190px;
+                border: none;
+                color: white;    
+            }
+            .ref{
+                background-color: #64748B;
+                border-radius: 10px;
+            }
+            .add{
+                background-color:#16A34A;
+                border-radius: 10px;
+            }
+            .upd{
+                background: #2563EB;
+                border-radius: 10px;
+            }
+            .rem{
+                background-color: #DC2626;
+                border-radius: 10px;
+            }
+
+            .ref:hover{
+                background-color: #405066;
+            }
+            .add:hover{
+                background-color:#098034;
+            }
+            .upd:hover{
+                background: #1546af;
+            }
+            .rem:hover{
+                background-color: #c01111;
+            }
+        }
+    }
+
+    .afterUpdate{
+        display: none;
+
+       .updtop{
+        border-bottom: 2px solid grey;
+        margin-bottom: 20px;
+        input{
+                padding: 10px;
+                width: 100%;
+                border: 2px solid grey;
+                border-radius: 10px;
+                outline: none;
+                margin-bottom: 10px;
+                background-color: rgb(221, 225, 226);
+            }
+       }
+        .upd-btn{
+            display: flex;
+            justify-content: center;
+            button{
+                background: #2563EB;
+                padding: 10px;
+                border-radius: 10px;
+                width: 190px;
+                border: none;
+                color: white; 
+                margin-top: 10PX;
+                i{
+                    margin-right: 5px;
+                }
+            }
+            
+        }
+    }
+
+    .afterRemove{
+        display: none;
+
+        .remtop{
+            margin-bottom: 20px;
+        input{
+                padding: 10px;
+                width: 100%;
+                border: 2px solid grey;
+                border-radius: 10px;
+                outline: none;
+                margin-bottom: 10px;
+                background-color: rgb(221, 225, 226);
+            }
+        }
+        .rem-btn{
+            display: flex;
+            justify-content: center;
+            button{
+                background: #DC2626;
+                padding: 10px;
+                border-radius: 10px;
+                width: 190px;
+                border: none;
+                color: white; 
+                margin-top: 10PX;
+                i{
+                    margin-right: 5px;
+                }
+            }
+            
+        }
+    }
+
+    .btm{
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: none;
+        background-color: rgb(238, 234, 234);
+        border: 2px solid grey;
+    }
+
+    .search-bar{
+        padding: 5px 0px;
+        margin-bottom: 5px;
+        input{
+            padding: 10px;
+            outline: none;
+            border: none;
+            border: 2px solid gray;
+            border-radius: 10px;
+            width: 89%;
+            background-color: white
+        }
+        i{
+            background-color: white;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            border: 2px solid gray
+        }
+        i:hover{
+            background-color: rgb(238, 234, 234);
+            border: 2px solid rgb(193, 219, 230);
+        }
+    }
+
+    .stock_list{
+        border: 2px solid grey;
+        border-radius: 10px;
+        
+        table{
+            width: 100%;
+
+            .head{
+                background-color: rgb(238, 234, 234);
+                height: 30px;
+                border-bottom: 2px solid grey;
+                border-radius: 10px;
+                padding: 10px;
+            }
+            tr{
+                border-bottom: 2px solid grey;
+            }
+            tbody{
+                text-align: center;
+                font-size: large;
+            }
+        }
+    }
+}

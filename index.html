@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StMS</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+</head>
+<body>
+   <div class="main">
+        <div class="head">
+            <h1>
+                <i class="fa-solid fa-box"></i> Stock Management System
+            </h1>
+        </div>
+    <form action="" id="additems">
+        <div class="addstock">
+            <h3>
+                Enter your item details : 
+            </h3>
+
+            <div class="addtable">
+                <div class="left">
+                    <p>
+                    <label for="">Item Name</label> <br>
+                    <input type="text" id="item" placeholder="e.g Laptop">
+                    </p>
+
+                    <p>
+                    <label for="">Rate</label> <br>
+                    <input type="number" id="rate" placeholder="500"> 
+                    </p>
+
+                    <p>
+                    <label for="">Amount</label> <br>
+                    <input type="number" id="amt" placeholder="10000.00">
+                    </p>
+                </div>
+
+                <div class="right">
+                    <p>
+                    <label for="">Unit</label> <br>
+                    <input type="number" id="unit" placeholder="pcs">
+                    </p>
+
+                    <p>
+                    <label for="">Quantity</label> <br>
+                    <input type="number" id="qty" placeholder="10">
+                    </p>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <div class="ref">
+                <input type="reset" id="ref" value="Refresh" class="ref" onclick="showRefresh()">
+                </div>
+                <div class="add">
+                <input type="submit" id="btnsub" value="Add" class="add" onclick="showMessage()">
+                </div>
+                <div class="upd">
+                <input type="button" id="update" value="Update" class="upd" onclick="showUpdate()">
+                </div>
+                <div class="rem">
+                <input type="button" id="rem" value="Remove" class="rem" onclick="showRemove()">
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="afterUpdate" id="afterUpdate">
+        <form action="/index" method="POST">
+            <div class="addstock">
+                <h3>
+                    Update your item : 
+                </h3>
+                <div class="updtop">
+                    <p>
+                        <label for="">From (Old Item Name) : </label> <br>
+                        <input type="text" name="oldname" required>
+                    </p>
+                </div>
+                <div class="addtable">
+                    <div class="left">
+                        <p>
+                        <label for="">To (New Item Name) : </label> <br>
+                        <input type="text" name="newname" required>
+                        </p>
+                        <p>
+                        <label for="">New Rate :</label> <br>
+                        <input type="number" name="newrate" required> 
+                        </p>
+
+                        <p>
+                        <label for="">New Amount :</label> <br>
+                        <input type="number" name="newamt" required>
+                        </p>
+                    </div>
+
+                    <div class="right">
+                        <p>
+                        <label for="">New Unit</label> <br>
+                        <input type="number" name="newunit" required>
+                        </p>
+
+                        <p>
+                        <label for="">New Quantity</label> <br>
+                        <input type="number" name="newqty" required>
+                        </p>
+                    </div>
+                </div>
+            
+                <p class="upd-btn">
+                    <button type="submit" onclick="showMessage()"> <i class="fa-solid fa-pen"></i>Update</button>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <div class="afterRemove" id="afterRemove">
+        <form action="/remove" method="POST">
+            <div class="addstock">
+                <h3>
+                    Remove your item : 
+                </h3>
+                <div class="remtop">
+                    <p>
+                        <label for=""> Item Name : </label> <br>
+                        <input type="text" name="item" required>
+                    </p>
+                </div>
+            
+                <p class="rem-btn">
+                    <button type="submit" onclick="showMessage()"> <i class="fa-solid fa-trash"></i>Remove</button>
+                </p>
+            </div>
+        </form>
+    </div>
+
+        <div class="btm" id="btm">
+            <p id="message">Message : </p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search your item ...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="stock_list">
+            <table cellpadding="0px" cellspacing="5px" border="0px">
+                <tr class="head">
+                    <th>SN</th>
+                    <th>Item</th>
+                    <th>Unit</th>
+                    <th>Rate</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                </tr>
+
+                <tbody id="itemTable">
+                    
+                </tbody>
+            </table>
+        </div>
+
+   </div>
+    <script>
+
+        function loadItems(){
+            fetch("/api/items")
+            .then(response => {
+                if (!response.ok)throw new Error ("Network response error");
+                return response.json();
+            })
+            
+            .then(data => {
+                let table = document.getElementById("itemTable");
+                table.innerHTML = "";
+
+                data.forEach(item => {
+                    let row = document.createElement ("tr");
+
+                    row.innerHTML = `
+                        <td>${item.sn || ''}</td>
+                        <td>${item.item || ''}</td>
+                        <td>${item.unit || ''}</td>
+                        <td>${item.rate || ''}</td>
+                        <td>${item.qty || ''}</td>
+                        <td>${item.amt || ''}</td>
+                    `;
+
+                    table.appendChild(row);
+                });
+            })
+
+            .catch(error => {
+                console.error(error);
+                document.getElementById("errorMsg").textContent = "Failed";
+            });
+        }
+
+        loadItems();
+
+// Add items
+    document.getElementById("additems").onsubmit = async function(e) { e.preventDefault();
+        
+        let item = document.getElementById("item").value;
+        let unit = document.getElementById("unit").value;
+        let rate = document.getElementById("rate").value;
+        let qty = document.getElementById("qty").value;
+        let amt = document.getElementById("amt").value;
+
+        let response = await fetch("/additems", {
+            method : "POST",
+
+            headers: {
+                "Content-Type" : "application/json"
+            },
+
+            body: JSON.stringify({item, unit, rate, qty, amt})
+        });
+
+        let data = await response.json();
+
+        document.getElementById("message").innerHTML = data.message; 
+
+        if(data.success){
+            window.location = "index.html";
+        }
+    };
+        
+    </script>
+
+    <script>
+        function showRefresh(){
+            window.location.href = "index.html";
+        }
+
+        function showUpdate(){
+            document.getElementById("afterUpdate").style.display = "block";
+        }
+
+        function showMessage(){
+            document.getElementById("btm").style.display = "block";
+        }
+
+        function showRemove(){
+            document.getElementById("afterRemove").style.display = "block";
+        }
+    </script>
+</body>
+</html>
